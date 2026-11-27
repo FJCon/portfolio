@@ -1,6 +1,13 @@
 [
 	{
-		"dates": "April 2024 · Present",
+		"dates": "August 2025 · present",
+		"role": "Developer Fullstack",
+		"company": "Serfe",
+		"description": "Fullstack development of web and mobile applications.",
+		"logo": "/portfolio/assets/images/experiences/serfe_com_logo.jpg"
+	},
+	{
+		"dates": "April 2024 · August 2025",
 		"role": "Mechanical Designer and Application developer",
 		"company": "Tav Ingenieria S.A.",
 		"description": "3D models and drawings using SolidWorks. Development of and application to manage Laser cutted pieces",

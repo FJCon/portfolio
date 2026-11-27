@@ -1,5 +1,13 @@
 [
 	{
+		"title": "Push notifications from WordPress to a mobile app",
+		"description": "How I turned a WordPress site into a push notification backend for a React Native app, with deep links and delivery metrics.",
+		"dateFormatted": "November 25th, 2026",
+		"content": "",
+		"link": "/portfolio/post/wordpress-push-notifications",
+		"image":"/portfolio/assets/images/WordPress-to-React-Native-Workflow.png"
+	},
+	{
 		"title": "Website for a metallurgical company",
 		"description": "Building a digital identity",
 		"dateFormatted": "May 17th, 2025",

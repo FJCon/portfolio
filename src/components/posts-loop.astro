@@ -15,7 +15,16 @@ const postsLoop = posts.slice(0, count);
       >
         <div class="absolute inset-0 z-20 w-full h-full duration-300 ease-out bg-white border border-dashed dark:bg-neutral-950 rounded-2xl border-neutral-300 dark:border-neutral-600 group-hover:-translate-x-1 group-hover:-translate-y-1" />
         <div class="absolute inset-0 z-10 w-full h-full duration-300 ease-out border border-dashed rounded-2xl border-neutral-300 dark:border-neutral-600 group-hover:translate-x-1 group-hover:translate-y-1" />
-        <div class="relative z-30 duration-300 ease-out group-hover:-translate-x-1 group-hover:-translate-y-1">
+        <div class="relative z-30 flex flex-col gap-4 duration-300 ease-out sm:flex-row sm:items-center sm:gap-6 group-hover:-translate-x-1 group-hover:-translate-y-1">
+          {post.image && (
+            <img
+              src={post.image}
+              alt={post.title}
+              loading="lazy"
+              class="object-cover w-full h-48 rounded-xl sm:w-48 sm:h-32 sm:flex-shrink-0"
+            />
+          )}
+          <div class="min-w-0 flex-1">
           <h2 class="flex items-center mb-3">
             <a
               href={post.link}
@@ -68,6 +77,7 @@ const postsLoop = posts.slice(0, count);
           </p>
           <div class="mt-2.5 text-xs font-medium text-neutral-800 dark:text-neutral-300">
             Posted on {post.dateFormatted}
+          </div>
           </div>
         </div>
       </div>
