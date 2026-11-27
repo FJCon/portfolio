@@ -5,6 +5,8 @@ description: How I turned a WordPress site into a push notification backend for 
 dateFormatted: November 26th, 2026
 ---
 
+![WordPress to React Native workflow](/portfolio/assets/images/WordPress-to-React-Native-Workflow.png)
+
 ## Introduction
 
 Many mobile apps consume their content from a WordPress site. The editors already work there every day, so **why not send push notifications from WordPress too?**

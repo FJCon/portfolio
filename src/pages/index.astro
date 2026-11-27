@@ -1,10 +1,22 @@
 ---
-import Button from "../components/button.astro";
-import ButtonBlank from "../components/buttonBlank.astro";
 import Projects from "../components/home/projects.astro";
 import Separator from "../components/home/separator.astro";
 import Writings from "../components/home/writings.astro";
 import Layout from "../layouts/main.astro";
+
+const services = [
+  { icon: "🛒", title: "Websites & online stores", text: "Fast, SEO-friendly sites and e-commerce built to convert." },
+  { icon: "📱", title: "Mobile apps", text: "Cross-platform apps with React Native for iOS and Android." },
+  { icon: "⚙️", title: "Custom software", text: "Tailored systems that fit how your business really works." },
+  { icon: "🔗", title: "Integrations", text: "Connect your websites, apps and third-party services." },
+  { icon: "🧩", title: "WordPress plugins", text: "Custom plugins and extensions for any WordPress need." },
+  { icon: "🎨", title: "Website design", text: "Clean, modern interfaces that look great on any device." },
+];
+
+const techs = [
+  "React.js", "React Native", "WordPress", "Node.js", "Java",
+  "Spring Boot", "Maven", "REST APIs", "SQL", "NoSQL", "Astro", "Tailwind CSS",
+];
 ---
 
 <Layout title="Fernando Conil">
@@ -13,44 +25,66 @@ import Layout from "../layouts/main.astro";
   >
     <div class="flex flex-col items-center md:flex-row">
       <div class="relative w-full md:w-1/2">
+        <p
+          class="inline-flex items-center gap-2 px-3 py-1 mb-4 text-xs font-medium border rounded-full text-indigo-700 border-indigo-200 bg-indigo-50 dark:text-indigo-300 dark:border-indigo-900 dark:bg-indigo-950/50"
+        >
+          <span class="relative flex w-2 h-2">
+            <span
+              class="absolute inline-flex w-full h-full bg-green-400 rounded-full opacity-75 animate-ping"
+            ></span>
+            <span class="relative inline-flex w-2 h-2 bg-green-500 rounded-full"
+            ></span>
+          </span>
+          Available for new projects
+        </p>
         <h1
           class="mb-5 text-4xl font-bold leading-tight md:text-4xl lg:text-6xl dark:text-white"
         >
-          Hello, I'm Fernando.
+          Hi, I'm Fernando. <span
+            class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-sky-500 dark:from-indigo-400 dark:to-sky-300"
+            >I build web & mobile products.</span
+          >
         </h1>
         <p class="mb-6 text-base text-neutral-600 dark:text-neutral-400">
-          I'm a full stack programmer living in Argentina. <br
-            class="hidden lg:block"
-          />I focus on Web development. <br class="hidden lg:block" />
+          Full stack developer based in Argentina. I turn ideas into online
+          stores, apps and custom systems that people actually use.
         </p>
-        <p class="mb-2 font-semibold text-neutral-800 dark:text-neutral-200">
-          I can help you out with:
-        </p>
-        <ul
-          class="py-2 mb-4 space-y-[3px] text-sm list-disc list-inside text-neutral-500 dark:text-neutral-400"
-        >
-          <li>Websites & online store development</li>
-          <li>Mobile app development</li>
-          <li>Custom software systems</li>
-          <li>Integrations between websites and applications</li>
-          <li>WordPress plugin development</li>
-        </ul>
-        <p class="mb-2 font-semibold text-neutral-800 dark:text-neutral-200">
-          Technologies I work with:
-        </p>
-        <ul
-          class="py-2 space-y-[3px] text-sm list-disc list-inside text-neutral-500 dark:text-neutral-400"
-        >
-          <li>Web Development (React.js & WordPress)</li>
-          <li>Mobile Development with React Native</li>
-          <li>Backend & REST APIs (Node.js, Java, Spring Boot & Maven)</li>
-          <li>SQL & NoSQL Databases</li>
-          <li>Website Design</li>
-          <li>and more...</li>
-        </ul>
-        <ButtonBlank
-          text="Contact me"
-          link="https://www.linkedin.com/in/fernando-conil-608913185/"
+        <div class="flex flex-wrap items-center gap-3 mb-8">
+          <a
+            href="mailto:conilfernando@gmail.com"
+            class="inline-flex px-5 py-2.5 text-sm font-semibold text-white duration-300 ease-out bg-indigo-600 border border-indigo-600 rounded-full hover:bg-indigo-700 hover:-translate-y-0.5"
+          >
+            Contact me
+          </a>
+          <a
+            href="#projects"
+            class="inline-flex px-5 py-2.5 text-sm font-semibold duration-300 ease-out border rounded-full text-neutral-900 border-neutral-300 hover:border-neutral-900 dark:text-white dark:border-neutral-700 dark:hover:border-white hover:-translate-y-0.5"
+          >
+            View projects
+          </a>
+          <a
+            href="https://github.com/FJCon"
+            target="_blank"
+            rel="noopener"
+            class="text-sm font-medium text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white"
+          >
+            GitHub ↗
+          </a>
+          <a
+            href="https://www.linkedin.com/in/fernando-conil-608913185/"
+            target="_blank"
+            rel="noopener"
+            class="text-sm font-medium text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white"
+          >
+            LinkedIn ↗
+          </a>
+        </div>
+
+        <!-- Foto en móvil -->
+        <img
+          src="/portfolio/assets/images/profile.png"
+          alt="Fernando Conil"
+          class="block w-40 h-40 mb-8 rounded-full object-cover border border-dashed border-neutral-300 dark:border-neutral-700 md:hidden"
         />
       </div>
       <div
@@ -88,7 +122,41 @@ import Layout from "../layouts/main.astro";
     </div>
   </div>
 
+  <!-- Servicios -->
+  <section class="relative z-20 w-full max-w-4xl mx-auto mt-20 px-7 xl:px-0">
+    <h2 class="mb-6 text-xl font-bold dark:text-white">How I can help</h2>
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        services.map((s) => (
+          <div class="p-5 duration-300 bg-white border rounded-2xl border-neutral-200 dark:bg-neutral-950 dark:border-neutral-800 hover:-translate-y-1 hover:border-indigo-400 dark:hover:border-indigo-500">
+            <div class="mb-3 text-2xl">{s.icon}</div>
+            <h3 class="mb-1 text-sm font-semibold text-neutral-900 dark:text-white">
+              {s.title}
+            </h3>
+            <p class="text-sm text-neutral-500 dark:text-neutral-400">
+              {s.text}
+            </p>
+          </div>
+        ))
+      }
+    </div>
+
+    <h2 class="mt-12 mb-4 text-xl font-bold dark:text-white">
+      Technologies I work with
+    </h2>
+    <div class="flex flex-wrap gap-2">
+      {
+        techs.map((t) => (
+          <span class="px-3 py-1 text-xs font-medium border rounded-full text-neutral-700 border-neutral-300 bg-neutral-50 dark:text-neutral-300 dark:border-neutral-700 dark:bg-neutral-900">
+            {t}
+          </span>
+        ))
+      }
+    </div>
+  </section>
+
   <Separator text="Check out my projects" />
+  <div id="projects" class="scroll-mt-20"></div>
   <Projects />
   <Separator text="Some of my writing" />
   <Writings />
