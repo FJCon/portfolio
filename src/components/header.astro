@@ -1,6 +1,12 @@
 ---
 import menus from "../collections/menu.json";
 import Logo from "../components/logo.astro";
+import { getLang, getUi, stripLangFromPath, url } from "../i18n/ui";
+
+const lang = getLang(Astro.currentLocale);
+const ui = getUi(lang);
+const otherLang = lang === "en" ? "es" : "en";
+const path = stripLangFromPath(Astro.url.pathname);
 ---
 
 <!-- This is an invisible div with relative position so that it takes up the height of the menu (because menu is absolute/fixed) -->
@@ -63,14 +69,23 @@ import Logo from "../components/logo.astro";
           menus.map((menu) => {
             return (
               <a
-                href={menu.url}
+                href={url(lang, menu.path)}
                 class="relative flex items-center justify-center w-full px-3 py-2 font-medium tracking-wide text-center duration-200 ease-out sm:py-0 sm:mb-0 md:w-auto hover:text-neutral-900 dark:hover:text-white"
               >
-                {menu.name}
+                {ui.nav[menu.key as keyof typeof ui.nav]}
               </a>
             )
           })
         }
+        <a
+          href={url(otherLang, path)}
+          hreflang={otherLang}
+          lang={otherLang}
+          aria-label={ui.langSwitchLabel}
+          class="relative flex items-center justify-center w-full px-3 py-2 font-medium tracking-wide text-center duration-200 ease-out sm:py-0 sm:mb-0 md:w-auto hover:text-neutral-900 dark:hover:text-white"
+        >
+          🌐 {ui.langSwitch}
+        </a>
       </div>
       <div
         id="darkToggle"
@@ -107,8 +122,8 @@ import Logo from "../components/logo.astro";
           >
         </div>
         <span class="hidden sm:inline-block">
-          <span id="dayText" class="ml-2">Day mode</span>
-          <span id="nightText" class="hidden ml-2">Night mode</span>
+          <span id="dayText" class="ml-2">{ui.theme.day}</span>
+          <span id="nightText" class="hidden ml-2">{ui.theme.night}</span>
         </span>
       </div>
     </nav>

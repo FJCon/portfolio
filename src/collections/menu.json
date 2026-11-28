@@ -1,18 +1,6 @@
 [
-	{
-		"name": "Home",
-		"url": "/portfolio/"
-	},
-	{
-		"name": "Posts",
-		"url": "/portfolio/posts"
-	},
-	{
-		"name": "Projects",
-		"url": "/portfolio/projects"
-	},
-	{
-		"name": "About",
-		"url": "/portfolio/about"
-	}
+	{ "key": "home", "path": "/" },
+	{ "key": "posts", "path": "/posts" },
+	{ "key": "projects", "path": "/projects" },
+	{ "key": "about", "path": "/about" }
 ]

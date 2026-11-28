@@ -1,27 +1,34 @@
 ---
 import posts from "../collections/content/post.json";
 
-const { count } = Astro.props;
+import { getUi, postsEs, stripLangFromPath, url } from "../i18n/ui";
 
-const postsLoop = posts.slice(0, count);
+const { count, lang = "en" } = Astro.props;
+const postedOn = getUi(lang).posts.postedOn;
+
+const postsLoop = posts.slice(0, count).map((post) => ({
+  ...post,
+  ...(lang === "es" ? postsEs[post.link] : {}),
+  link: url(lang, stripLangFromPath(post.link)),
+}));
 ---
 
 {
   postsLoop.map((post) => {
     return (
       <div
-        class="relative border border-transparent border-dashed cursor-pointer p-7 group rounded-2xl"
+        data-reveal
+        data-tilt="2.5"
+        class="fx-card glass relative border cursor-pointer p-5 sm:p-6 group rounded-2xl border-neutral-200 dark:border-neutral-800 hover:border-indigo-400/60 dark:hover:border-indigo-500/60"
         onclick={`location.href = '${post.link}'`}
       >
-        <div class="absolute inset-0 z-20 w-full h-full duration-300 ease-out bg-white border border-dashed dark:bg-neutral-950 rounded-2xl border-neutral-300 dark:border-neutral-600 group-hover:-translate-x-1 group-hover:-translate-y-1" />
-        <div class="absolute inset-0 z-10 w-full h-full duration-300 ease-out border border-dashed rounded-2xl border-neutral-300 dark:border-neutral-600 group-hover:translate-x-1 group-hover:translate-y-1" />
-        <div class="relative z-30 flex flex-col gap-4 duration-300 ease-out sm:flex-row sm:items-center sm:gap-6 group-hover:-translate-x-1 group-hover:-translate-y-1">
+        <div class="relative z-30 flex flex-col gap-4 duration-300 ease-out sm:flex-row sm:items-center sm:gap-6">
           {post.image && (
             <img
               src={post.image}
               alt={post.title}
               loading="lazy"
-              class="object-cover w-full h-48 rounded-xl sm:w-48 sm:h-32 sm:flex-shrink-0"
+              class="object-cover w-full h-48 transition-transform duration-500 rounded-xl sm:w-48 sm:h-32 sm:flex-shrink-0 group-hover:scale-[1.03]"
             />
           )}
           <div class="min-w-0 flex-1">
@@ -76,7 +83,7 @@ const postsLoop = posts.slice(0, count);
             <span>{post.description}</span>
           </p>
           <div class="mt-2.5 text-xs font-medium text-neutral-800 dark:text-neutral-300">
-            Posted on {post.dateFormatted}
+            {postedOn} {post.dateFormatted}
           </div>
           </div>
         </div>

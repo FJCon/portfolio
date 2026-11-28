@@ -1,5 +1,10 @@
+---
+import { getLang, url } from "../i18n/ui";
+const lang = getLang(Astro.currentLocale);
+---
+
 <a
-  href="/portfolio/"
+  href={url(lang, "/")}
   class="h-5 text-base group relative z-30 flex items-center space-x-1.5 text-black dark:text-white font-semibold"
 >
   <span

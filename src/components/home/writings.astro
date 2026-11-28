@@ -1,19 +1,23 @@
 ---
 import Button from "../button.astro";
+import { getUi, url } from "../../i18n/ui";
 import PostsLoop from "../posts-loop.astro";
+
+const { lang } = Astro.props;
+const t = getUi(lang).home;
 
 const feed = "https://feed.miantiao.me/";
 ---
 
 <section class="max-w-4xl mx-auto px-7 lg:px-0">
   <h2
+    data-reveal
     class="text-2xl font-bold leading-10 tracking-tight text-neutral-900 dark:text-neutral-100"
   >
-    My Posts
+    {t.postsTitle}
   </h2>
-  <p class="mb-6 text-base text-neutral-600 dark:text-neutral-400">
-    I like to share about problems I solved or progress in my professional life. Here are
-    some of my recent posts.
+  <p data-reveal class="mb-6 text-base text-neutral-600 dark:text-neutral-400">
+    {t.postsIntro}
   </p>
 
   <div class="w-full max-w-4xl mx-auto my-7 xl:px-0">
@@ -21,10 +25,10 @@ const feed = "https://feed.miantiao.me/";
       class="flex flex-col items-start justify-start md:flex-row md:space-x-7"
     >
       <div class="w-full space-y-7">
-        <PostsLoop count="4" />
+        <PostsLoop count="4" lang={lang} />
 
         <div class="flex items-center justify-center w-full py-5">
-          <Button text="View All My Writing" link="/portfolio/posts" />
+          <Button text={t.viewAllPosts} link={url(lang, "/posts")} />
         </div>
       </div>
 

@@ -1,0 +1,29 @@
+---
+import PageHeading from "../components/page-heading.astro";
+import PostsLoop from "../components/posts-loop.astro";
+import { getUi } from "../i18n/ui";
+import Layout from "../layouts/main.astro";
+
+const { lang } = Astro.props;
+const t = getUi(lang).posts;
+---
+
+<Layout title={t.title}>
+  <section class="relative z-20 max-w-2xl mx-auto my-12 px-7 lg:px-0">
+    <PageHeading
+      title={t.title}
+      description={t.description}
+    />
+    {
+      t.notice && (
+        <p class="mt-4 text-sm italic text-neutral-500 dark:text-neutral-400">
+          {t.notice}
+        </p>
+      )
+    }
+
+    <div class="z-50 flex flex-col items-stretch w-full gap-5 my-8">
+      <PostsLoop count="10" lang={lang} />
+    </div>
+  </section>
+</Layout>

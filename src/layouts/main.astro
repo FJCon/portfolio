@@ -2,25 +2,28 @@
 import Footer from "../components/footer.astro";
 import Header from "../components/header.astro";
 import SquareLines from "../components/square-lines.astro";
+import "../assets/css/fx.css";
+import { getLang, getUi, stripLangFromPath, url } from "../i18n/ui";
 const { title } = Astro.props;
+const lang = getLang(Astro.currentLocale);
+const ui = getUi(lang);
+const path = stripLangFromPath(Astro.url.pathname);
+const origin = Astro.site?.origin ?? "";
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
-    <meta
-      name="description"
-      content="Fernando Conil — full stack developer. Websites, online stores, mobile apps and custom software."
-    />
+    <meta name="description" content={ui.meta.description} />
     <meta property="og:title" content={title} />
-    <meta
-      property="og:description"
-      content="Full stack developer building web & mobile products."
-    />
+    <meta property="og:description" content={ui.meta.ogDescription} />
     <meta property="og:type" content="website" />
+    <link rel="alternate" hreflang="en" href={origin + url("en", path)} />
+    <link rel="alternate" hreflang="es" href={origin + url("es", path)} />
+    <link rel="alternate" hreflang="x-default" href={origin + url("en", path)} />
     <meta name="theme-color" content="#4f46e5" />
 
     <!-- Used to add dark mode right away, adding here prevents any flicker -->
@@ -44,12 +47,18 @@ const { title } = Astro.props;
     <script src="../assets/css/main.css"></script>
     <Fragment set:html={import.meta.env.HEADER_INJECT} />
   </head>
-  <body class="antialiased bg-white dark:bg-neutral-950">
-    <SquareLines />
+  <body class="antialiased bg-neutral-50 dark:bg-neutral-950">
+    <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="grain" aria-hidden="true"></div>
+    <div id="scrollProgress" aria-hidden="true"></div>
+    <div class="square-bg"><SquareLines /></div>
     <Header />
     <slot />
     <Footer />
     <script src="../assets/js/main.js"></script>
+    <script>
+      import "../assets/js/fx.js";
+    </script>
     <Fragment set:html={import.meta.env.FOOTER_INJECT} />
   </body>
 </html>

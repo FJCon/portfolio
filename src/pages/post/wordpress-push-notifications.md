@@ -2,7 +2,7 @@
 layout: ../../layouts/post.astro
 title: Push notifications from WordPress to a mobile app
 description: How I turned a WordPress site into a push notification backend for a React Native app, with deep links and delivery metrics.
-dateFormatted: November 26th, 2026
+dateFormatted: November 25th, 2026
 ---
 
 ![WordPress to React Native workflow](/portfolio/assets/images/WordPress-to-React-Native-Workflow.png)

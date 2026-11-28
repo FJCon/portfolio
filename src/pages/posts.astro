@@ -1,18 +1,5 @@
 ---
-import PageHeading from "../components/page-heading.astro";
-import PostsLoop from "../components/posts-loop.astro";
-import Layout from "../layouts/main.astro";
+import Posts from "../views/Posts.astro";
 ---
 
-<Layout title="My Writing">
-  <section class="relative z-20 max-w-2xl mx-auto my-12 px-7 lg:px-0">
-    <PageHeading
-      title="My Writing"
-      description="Notes and write-ups about the projects I build, the problems I run into and what I learn along the way."
-    />
-
-    <div class="z-50 flex flex-col items-stretch w-full gap-5 my-8">
-      <PostsLoop count="10" />
-    </div>
-  </section>
-</Layout>
+<Posts lang="en" />

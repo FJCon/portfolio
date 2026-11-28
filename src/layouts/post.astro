@@ -1,6 +1,8 @@
 ---
+import { getLang, getUi } from "../i18n/ui";
 import Layout from "./main.astro";
 const { frontmatter } = Astro.props;
+const postedOn = getUi(getLang(Astro.currentLocale)).posts.postedOn;
 ---
 
 <Layout title={frontmatter.title}>
@@ -23,6 +25,13 @@ const { frontmatter } = Astro.props;
       >
         {frontmatter.title}
       </h1>
+      {
+        frontmatter.dateFormatted && (
+          <p class="w-full max-w-2xl mx-auto mt-4 mb-8 text-sm font-medium text-left text-neutral-500 dark:text-neutral-400 md:mt-0">
+            {postedOn} {frontmatter.dateFormatted}
+          </p>
+        )
+      }
     </div>
 
     <article

@@ -1,0 +1,283 @@
+/* ───────────── Visual FX layer ───────────── */
+:root {
+  --accent-1: #6366f1;
+  --accent-2: #0ea5e9;
+  --accent-3: #a855f7;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+::selection {
+  background: rgb(99 102 241 / 0.3);
+}
+
+body {
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Fondo aurora ---------------------------------------------------- */
+.aurora {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+  pointer-events: none;
+}
+.aurora span {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  opacity: 0.35;
+  will-change: transform;
+}
+.aurora span:nth-child(1) {
+  width: 46vw; height: 46vw; top: -12vw; left: -8vw;
+  background: var(--accent-1);
+  animation: float-a 22s ease-in-out infinite alternate;
+}
+.aurora span:nth-child(2) {
+  width: 38vw; height: 38vw; top: 20vh; right: -10vw;
+  background: var(--accent-2);
+  animation: float-b 26s ease-in-out infinite alternate;
+}
+.aurora span:nth-child(3) {
+  width: 34vw; height: 34vw; bottom: -14vw; left: 25vw;
+  background: var(--accent-3);
+  opacity: 0.25;
+  animation: float-c 30s ease-in-out infinite alternate;
+}
+html.dark .aurora span { opacity: 0.2; }
+html.dark .aurora span:nth-child(3) { opacity: 0.14; }
+
+@keyframes float-a { to { transform: translate3d(12vw, 10vh, 0) scale(1.15); } }
+@keyframes float-b { to { transform: translate3d(-14vw, 12vh, 0) scale(0.9); } }
+@keyframes float-c { to { transform: translate3d(10vw, -14vh, 0) scale(1.2); } }
+
+/* Grano sutil */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+html.dark .grain { opacity: 0.06; }
+
+/* El patrón de cuadros pasa a ser un fondo muy tenue */
+.square-bg { opacity: 0.5; }
+
+/* Barra de progreso de scroll ------------------------------------- */
+#scrollProgress {
+  position: fixed;
+  top: 0; left: 0;
+  height: 3px;
+  width: 100%;
+  z-index: 100;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, var(--accent-1), var(--accent-2), var(--accent-3));
+}
+
+/* Header tipo "glass" --------------------------------------------- */
+#header > div {
+  transition: background-color .3s, border-color .3s, box-shadow .3s;
+}
+#header.fixed > div {
+  box-shadow: 0 8px 30px -12px rgb(0 0 0 / 0.15);
+}
+#menu a {
+  position: relative;
+}
+@media (min-width: 640px) {
+  #menu a::after {
+    content: "";
+    position: absolute;
+    left: 50%; right: 50%; bottom: -6px;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+    transition: left .3s ease, right .3s ease;
+  }
+  #menu a:hover::after,
+  #menu a.text-neutral-900::after { left: 20%; right: 20%; }
+}
+
+/* Texto con gradiente animado ------------------------------------- */
+.gradient-text {
+  background-size: 200% auto;
+  animation: shine 6s linear infinite;
+}
+@keyframes shine { to { background-position: 200% center; } }
+
+/* Reveal al hacer scroll ------------------------------------------ */
+[data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0) scale(.98);
+  filter: blur(6px);
+  transition:
+    opacity .8s cubic-bezier(.2,.7,.2,1),
+    transform .8s cubic-bezier(.2,.7,.2,1),
+    filter .8s cubic-bezier(.2,.7,.2,1);
+  transition-delay: var(--d, 0ms);
+}
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+/* Si no hay JS, no ocultar nada */
+html:not(.js) [data-reveal] { opacity: 1; transform: none; filter: none; }
+
+/* Entrada del hero ------------------------------------------------- */
+.hero-in > * {
+  opacity: 0;
+  animation: rise .9s cubic-bezier(.2,.7,.2,1) forwards;
+}
+.hero-in > *:nth-child(1) { animation-delay: .05s; }
+.hero-in > *:nth-child(2) { animation-delay: .15s; }
+.hero-in > *:nth-child(3) { animation-delay: .25s; }
+.hero-in > *:nth-child(4) { animation-delay: .35s; }
+.hero-in > *:nth-child(5) { animation-delay: .45s; }
+@keyframes rise {
+  from { opacity: 0; transform: translate3d(0, 24px, 0); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* Lienzo 3D del hero ---------------------------------------------- */
+#hero3d {
+  position: absolute;
+  inset: -4rem -2rem -2rem -2rem;
+  z-index: 10;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.4s ease;
+}
+#hero3d.ready { opacity: 1; }
+#hero3d canvas { width: 100% !important; height: 100% !important; display: block; }
+@media (max-width: 767px) {
+  #hero3d { opacity: 0; }
+  #hero3d.ready { opacity: .35; }
+}
+
+/* Foto de perfil con flotación 3D --------------------------------- */
+.foto {
+  animation: bob 6s ease-in-out infinite;
+  filter: drop-shadow(0 25px 35px rgb(79 70 229 / .25));
+}
+@keyframes bob {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -10px, 0); }
+}
+
+/* Tarjetas: tilt 3D + spotlight ----------------------------------- */
+.fx-card {
+  position: relative;
+  transform-style: preserve-3d;
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(0);
+  transition: transform .25s ease-out, border-color .3s, box-shadow .3s;
+  will-change: transform;
+}
+.fx-card.is-tilting { transition: transform .06s linear, border-color .3s, box-shadow .3s; }
+.fx-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .3s;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgb(99 102 241 / .16), transparent 45%);
+  z-index: 1;
+}
+.fx-card:hover::before { opacity: 1; }
+.fx-card:hover {
+  box-shadow: 0 25px 50px -20px rgb(79 70 229 / .35);
+}
+.fx-card > * { position: relative; z-index: 2; }
+
+.glass {
+  background: rgb(255 255 255 / .6);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+html.dark .glass { background: rgb(23 23 23 / .55); }
+
+/* Marquee de tecnologías ------------------------------------------ */
+.marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  gap: .6rem;
+  animation: marquee 38s linear infinite;
+}
+.marquee:hover .marquee-track { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* Timeline (About) ------------------------------------------------- */
+.timeline-item .tl-dot {
+  transition: transform .4s cubic-bezier(.2,.7,.2,1), box-shadow .4s;
+}
+.timeline-item:hover .tl-dot {
+  transform: translateX(-50%) scale(1.12) rotate(-6deg);
+  box-shadow: 0 0 0 6px rgb(99 102 241 / .15);
+}
+
+/* Imágenes de proyectos: zoom suave -------------------------------- */
+.zoom-img { overflow: hidden; border-radius: .75rem; }
+.zoom-img img { transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+.group:hover .zoom-img img { transform: scale(1.06); }
+
+/* Separador con latido --------------------------------------------- */
+.sep-pill { animation: pulse-ring 3.2s ease-out infinite; }
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgb(99 102 241 / .35); }
+  70%, 100% { box-shadow: 0 0 0 14px rgb(99 102 241 / 0); }
+}
+
+/* Botón primario con brillo ---------------------------------------- */
+.btn-shine { position: relative; overflow: hidden; }
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0; left: -60%;
+  width: 40%;
+  background: linear-gradient(100deg, transparent, rgb(255 255 255 / .45), transparent);
+  transform: skewX(-20deg);
+  transition: left .7s ease;
+}
+.btn-shine:hover::after { left: 130%; }
+
+/* Accesibilidad: sin movimiento ------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .aurora span, .foto, .gradient-text, .marquee-track, .sep-pill { animation: none !important; }
+  .hero-in > * { animation: none; opacity: 1; }
+  [data-reveal] { opacity: 1; transform: none; filter: none; transition: none; }
+  .fx-card { transform: none !important; }
+}
+
+/* Tarjetas con reveal + tilt: comparten transform vía variables */
+.fx-card[data-reveal] {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translate3d(0, var(--ty, 28px), 0) scale(var(--sc, .98));
+  transition:
+    opacity .8s cubic-bezier(.2,.7,.2,1) var(--d, 0ms),
+    filter .8s cubic-bezier(.2,.7,.2,1) var(--d, 0ms),
+    transform .25s ease-out,
+    border-color .3s, box-shadow .3s;
+}
+.fx-card[data-reveal].is-visible {
+  --ty: 0px;
+  --sc: 1;
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+}
+.fx-card[data-reveal].is-tilting {
+  transition: opacity .8s, filter .8s, transform .06s linear, border-color .3s, box-shadow .3s;
+}
