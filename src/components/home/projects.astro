@@ -34,7 +34,7 @@ const projects =
             image={project.image}
             url={project.url}
             status={project.status}
-            statusLabel={getUi(lang).projects.status[project.status]}
+            statusLabel={getUi(lang).projects.status[project.status as "in-progress" | "finished"]}
           />
         )
       })

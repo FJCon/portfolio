@@ -32,7 +32,7 @@ const allProjects =
               image={project.image}
               url={project.url}
               status={project.status}
-              statusLabel={t.status[project.status]}
+              statusLabel={t.status[project.status as "in-progress" | "finished"]}
             />
           )
         })
