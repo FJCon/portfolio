@@ -1,2 +1,4 @@
 overrides:
   undici: 8.13.1
+allowBuilds:
+  '@biomejs/biome': false
