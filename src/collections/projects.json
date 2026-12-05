@@ -1,5 +1,11 @@
 [
 	{
+		"name": "Mi Osito",
+		"description": "E-commerce for a baby clothes store. Customers can browse products by category, search the catalog and buy from a shopping cart.",
+		"image": "/portfolio/assets/images/mi-osito/feature.png",
+		"status": "in-progress"
+	},
+	{
 		"name": "Carta Viva",
 		"description": "Complete SaaS development for food businesses. It lets them create an online menu, manage orders and deliveries, and centralize payments.",
 		"image": "/portfolio/assets/images/carta-viva/feature.png",
@@ -10,13 +16,6 @@
 		"description": "Developed with Wordpress",
 		"image": "/portfolio/assets/images/tolaba/01.png",
 		"url": "https://metalurgicatolaba.com/",
-		"status": "finished"
-	},
-	{
-		"name": "Web application for laser-cut pieces with Java Spring Boot and React",
-		"description": "Application to integrate a laser-cut software with a management application",
-		"image": "/portfolio/assets/images/projects/05.png",
-		"url": "https://www.linkedin.com/posts/fernando-conil-608913185_optimizando-el-corte-l%C3%A1ser-con-mi-nuevo-activity-7204533238277513217-BGWr?utm_source=share&utm_medium=member_desktop",
 		"status": "finished"
 	}
 ]

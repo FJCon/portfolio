@@ -189,6 +189,10 @@ export function getUi(lang: Lang) {
 
 /** Spanish translations of the data in collections/*.json. English is the source of truth. */
 export const projectsEs: Record<string, { name: string; description: string }> = {
+	"Mi Osito": {
+		name: "Mi Osito",
+		description: "E-commerce para una tienda de ropa de bebé. Permite recorrer los productos por categoría, buscar en el catálogo y comprar desde un carrito.",
+	},
 	"Carta Viva": {
 		name: "Carta Viva",
 		description: "Desarrollo completo de un SaaS para emprendimientos gastronómicos. Permite crear un menú online, gestionar pedidos y envíos, y centralizar los cobros.",

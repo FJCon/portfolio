@@ -1,5 +1,17 @@
 [
 	{
+		"name": "Mi Osito",
+		"description": "E-commerce for a baby clothes store. Customers can browse products by category, search the catalog and buy from a shopping cart.",
+		"image": "/portfolio/assets/images/mi-osito/feature.png",
+		"status": "in-progress"
+	},
+	{
+		"name": "Carta Viva",
+		"description": "Complete SaaS development for food businesses. It lets them create an online menu, manage orders and deliveries, and centralize payments.",
+		"image": "/portfolio/assets/images/carta-viva/feature.png",
+		"status": "in-progress"
+	},
+	{
 		"name": "Website for a metallurgical company",
 		"description": "Developed with Wordpress",
 		"image": "/portfolio/assets/images/tolaba/01.png",
